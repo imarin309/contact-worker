@@ -1,0 +1,4 @@
+# `cp .dev.vars.example .dev.vars` でコピーして使う（.dev.vars はコミットしない）。
+# 1x0000000000000000000000000000000AA は Turnstile の検証が常に成功するテスト用のシークレット。
+SITES='[{"origin":"http://localhost:3000","label":"example.com","to":"contact@example.com","from":"contact@example.com","turnstileSecretName":"TURNSTILE_SECRET_EXAMPLE"}]'
+TURNSTILE_SECRET_EXAMPLE=1x0000000000000000000000000000000AA

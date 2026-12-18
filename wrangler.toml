@@ -1,0 +1,16 @@
+name = "contact-worker"
+main = "src/index.ts"
+compatibility_date = "2026-07-18"
+
+# サイトごとの設定（SITES、Turnstile のシークレット、カスタムドメイン）は Cloudflare 側に置き、
+# このリポジトリには書かない。手順は README を参照。
+
+# ダッシュボードで設定した SITES が、デプロイで消えないようにする
+keep_vars = true
+
+# 受け付けるのは各サイトのカスタムドメインだけにする
+workers_dev = false
+preview_urls = false
+
+[[send_email]]
+name = "EMAIL"
