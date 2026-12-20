@@ -101,18 +101,14 @@ curl -X POST https://api.example.com \
 
 シークレットが未登録でも同じ応答になります。`pnpm exec wrangler tail` でログを見て、`contact.turnstile_secret_missing` や `contact.sites_invalid` が出ていないことも確認してください。
 
-## サイトの追加手順
+## 手順書
 
-1. Email Routing で宛先アドレスを検証済みにし、送信元のドメインからメールを送れるようにする
-2. Turnstile のウィジェットにサイトのホスト名を登録する
-3. Turnstile のシークレットを登録する: `pnpm exec wrangler secret put TURNSTILE_SECRET_<SITE>`
-4. ダッシュボードで `SITES` にサイトを追記して保存する（デプロイは不要）
-5. Worker の Domains & Routes に、カスタムドメイン `api.<ドメイン>` を追加する
-6. 上の curl と実際のフォームで確認する
+- [サイトの追加手順](docs/add-site.md) — Cloudflare の設定から本番での確認まで
+- [独自ドメインのアドレスから返信する](docs/reply-from-domain.md) — Gmail と iPhone の設定
 
 ## 初めてデプロイするとき
 
 `SITES` とシークレットは、Worker ができてから設定します。
 
 1. `pnpm run deploy` で Worker を作る（この時点ではどのサイトも受け付けない）
-2. 上の「サイトの追加手順」をサイトごとに行う
+2. [サイトの追加手順](docs/add-site.md) をサイトごとに行う
