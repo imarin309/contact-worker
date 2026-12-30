@@ -88,6 +88,19 @@ pnpm run deploy # 本番デプロイ（wrangler deploy）
 
 ローカルでは、`.dev.vars.example` を `.dev.vars` にコピーして使います。`SITES` は JSON 文字列で書きます。
 
+## 自動デプロイ
+
+`main` にマージすると、GitHub Actions（`.github/workflows/ci.yml`）が型チェックのあとに本番へデプロイします。PR では型チェックだけを実行します。
+
+GitHub の Settings → Secrets and variables → Actions に、次の 2 つを登録しておきます。
+
+| シークレット | 内容 |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | 「Edit Cloudflare Workers」テンプレートで作った API トークン |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare のアカウント ID |
+
+依存関係は Dependabot が週 1 回確認し、更新の PR を作ります。マージするとそのまま本番に反映されるので、内容を確認してからマージしてください。
+
 ## 動作確認
 
 Turnstile のトークンが無効なので、`turnstile_failed` が返れば正常です。`example.com` は登録済みのサイトに置き換えてください。
