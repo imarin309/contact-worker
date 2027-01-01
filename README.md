@@ -83,6 +83,7 @@ Cloudflare 側で次の 3 つを設定します。
 pnpm install    # 依存関係のインストール
 pnpm dev        # ローカルで起動（wrangler dev、http://localhost:8787）
 pnpm typecheck  # 型チェック
+pnpm test       # テスト（Turnstile とメール送信は偽物に差し替える）
 pnpm run deploy # 本番デプロイ（wrangler deploy）
 ```
 
@@ -90,7 +91,7 @@ pnpm run deploy # 本番デプロイ（wrangler deploy）
 
 ## 自動デプロイ
 
-`main` にマージすると、GitHub Actions（`.github/workflows/ci.yml`）が型チェックのあとに本番へデプロイします。PR では型チェックだけを実行します。
+`main` にマージすると、GitHub Actions（`.github/workflows/ci.yml`）が型チェック、テスト、ビルドの確認のあとに本番へデプロイします。PR ではデプロイ以外を実行します。
 
 GitHub の Settings → Secrets and variables → Actions に、次の 2 つを登録しておきます。
 

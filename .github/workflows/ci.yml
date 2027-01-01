@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  typecheck:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,9 +27,11 @@ jobs:
           node-version: 24
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm exec wrangler deploy --dry-run
 
   deploy:
-    needs: typecheck
+    needs: check
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
